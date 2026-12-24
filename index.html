@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindsight: check your own confidence</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Hindsight</h1>
+    <p>Write down what you think will happen. Later, see how often you were right.</p>
+  </header>
+
+  <form id="form">
+    <label for="text">I predict that</label>
+    <input id="text" required maxlength="200" placeholder="I will get a reply within a week">
+    <label for="p">I am <output id="pOut">70</output>% sure</label>
+    <input id="p" type="range" min="50" max="99" value="70">
+    <label for="due">Check on</label>
+    <input id="due" type="date" required>
+    <button>Save prediction</button>
+  </form>
+
+  <section>
+    <h2>Your calibration</h2>
+    <p id="summary" aria-live="polite"></p>
+    <svg id="chart" viewBox="0 0 320 320" role="img" aria-label="Confidence compared with how often you were right"></svg>
+  </section>
+
+  <section class="wide">
+    <h2>Predictions</h2>
+    <ul id="list"></ul>
+    <button type="button" id="export">Export backup</button>
+    <label class="file">Import backup<input type="file" id="import" accept=".json"></label>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
